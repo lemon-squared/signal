@@ -21,14 +21,22 @@ interface CookieBannerProps {
 	/** When false, banner never shows. */
 	enabled?: boolean;
 	storage?: StorageConfig;
+	/** Replaces the card styles. */
 	className?: string;
-	/** Accept All is first on mobile (order-1); Essential second. */
+	/** Replaces the full-screen scrim styles. */
+	overlayClassName?: string;
+	/** Replaces the accept button styles. */
+	acceptClassName?: string;
+	/** Replaces the essential-only button styles. */
+	essentialClassName?: string;
+	/** Accept All is first. Essential only is first when false. */
 	acceptFirstOnMobile?: boolean;
 }
 /**
-* Copy-agnostic consent banner. Wire i18n / policy links via `copy.description`.
+* Copy-agnostic consent wall. The page stays blocked until the visitor chooses.
+* Wire i18n / policy links via `copy.description`.
 */
-declare function CookieBanner({ copy, enabled, storage, className, acceptFirstOnMobile }: CookieBannerProps): ReactElement | null;
+declare function CookieBanner({ copy, enabled, storage, className, overlayClassName, acceptClassName, essentialClassName, acceptFirstOnMobile }: CookieBannerProps): ReactElement | null;
 import { ReactElement as ReactElement2, ReactNode as ReactNode2 } from "react";
 interface SignalProviderProps {
 	children: ReactNode2;

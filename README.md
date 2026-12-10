@@ -50,6 +50,9 @@ export default function Layout({ children }) {
 }
 ```
 
+- The banner covers the page until the visitor chooses. Escape and a click outside do not dismiss it. Both choices stay one click.
+- Smooth-scroll libraries can listen for `SIGNAL_SCROLL_LOCK_EVENT` (`lemon-signal:scroll-lock`). `detail` is `true` while the wall is open.
+- `className` styles the card. `overlayClassName`, `acceptClassName`, and `essentialClassName` replace the scrim and button styles. Omit them to use the package tokens (`bg-surface`, `text-ink`, `bg-accent`, `border-line`).
 - Do not also mount `@next/third-parties` `GoogleAnalytics` when GTM is present. Fire GA4 from a tag inside the container.
 - `cookieDomain` shares the consent cookie across subdomains of that parent. Omit it for a host-only cookie. It is ignored on `localhost` and `*.vercel.app`.
 - `tag.cookieDomain` is the Google tag `cookie_domain` (no leading dot). `tag.contentGroup` is the GA4 content group. Both are set before the container. The cookie domain is skipped on `localhost` and `*.vercel.app`.

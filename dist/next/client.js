@@ -11,6 +11,7 @@ var DEFAULT_STORAGE_KEY = "lemon-signal-consent";
 var DEFAULT_COOKIE_NAME = "lemon_signal_consent";
 var SIGNAL_CONSENT_CHANGED_EVENT = "lemon-signal:consent-changed";
 var SIGNAL_CONSENT_OPEN_EVENT = "lemon-signal:consent-open";
+var SIGNAL_SCROLL_LOCK_EVENT = "lemon-signal:scroll-lock";
 var CONSENT_COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 
 // src/consent/map.ts

@@ -57,14 +57,22 @@ interface CookieBannerProps {
 	/** When false, banner never shows. */
 	enabled?: boolean;
 	storage?: StorageConfig;
+	/** Replaces the card styles. */
 	className?: string;
-	/** Accept All is first on mobile (order-1); Essential second. */
+	/** Replaces the full-screen scrim styles. */
+	overlayClassName?: string;
+	/** Replaces the accept button styles. */
+	acceptClassName?: string;
+	/** Replaces the essential-only button styles. */
+	essentialClassName?: string;
+	/** Accept All is first. Essential only is first when false. */
 	acceptFirstOnMobile?: boolean;
 }
 /**
-* Copy-agnostic consent banner. Wire i18n / policy links via `copy.description`.
+* Copy-agnostic consent wall. The page stays blocked until the visitor chooses.
+* Wire i18n / policy links via `copy.description`.
 */
-declare function CookieBanner({ copy, enabled, storage, className, acceptFirstOnMobile }: CookieBannerProps): ReactElement | null;
+declare function CookieBanner({ copy, enabled, storage, className, overlayClassName, acceptClassName, essentialClassName, acceptFirstOnMobile }: CookieBannerProps): ReactElement | null;
 import { ReactElement as ReactElement2, ReactNode as ReactNode2 } from "react";
 interface SignalProviderProps {
 	children: ReactNode2;
@@ -94,6 +102,8 @@ declare const DEFAULT_STORAGE_KEY = "lemon-signal-consent";
 declare const DEFAULT_COOKIE_NAME = "lemon_signal_consent";
 declare const SIGNAL_CONSENT_CHANGED_EVENT = "lemon-signal:consent-changed";
 declare const SIGNAL_CONSENT_OPEN_EVENT = "lemon-signal:consent-open";
+/** `detail` is true while the banner is covering the page. */
+declare const SIGNAL_SCROLL_LOCK_EVENT = "lemon-signal:scroll-lock";
 /** Cookie max-age (1 year). */
 declare const CONSENT_COOKIE_MAX_AGE_SECONDS: number;
 /**
@@ -151,4 +161,4 @@ declare const GRANTED_ALL: ConsentState;
 * and never when the current host is outside the configured parent.
 */
 declare function resolveCookieDomain(cookieDomain: string | undefined, hostname: string): string | undefined;
-export { writeConsent, useSignalStorage, shouldLoadGtm, resolveGtmConfig, resolveCookieDomain, readConsent, openConsentPreferences, installLemonSignalBridge, hasGtmConfigured, defaultConsent, consentToGoogleState, consentToCookiePayload, clearConsent, buildConsentBootstrapScript, StorageConfig, SignalProviderProps, SignalProvider, SignalConsentOptions, SignalConsentCookiePayload, SignalConsent, SIGNAL_CONSENT_VERSION, SIGNAL_CONSENT_OPEN_EVENT, SIGNAL_CONSENT_CHANGED_EVENT, ResolvedGtm, REGION_DENIED_TYPES, LemonSignalBridge, GtmResolveInput, GoogleTagSettings, GRANTED_ALL, DENIED_OPTIONAL, DEFAULT_STORAGE_KEY, DEFAULT_GTM_SCRIPT_URL, DEFAULT_COOKIE_NAME, CookieBannerProps, CookieBannerCopy, CookieBanner, ConsentValue, ConsentType, ConsentState, ConsentListener, CONSENT_DENIED_REGIONS, CONSENT_COOKIE_MAX_AGE_SECONDS };
+export { writeConsent, useSignalStorage, shouldLoadGtm, resolveGtmConfig, resolveCookieDomain, readConsent, openConsentPreferences, installLemonSignalBridge, hasGtmConfigured, defaultConsent, consentToGoogleState, consentToCookiePayload, clearConsent, buildConsentBootstrapScript, StorageConfig, SignalProviderProps, SignalProvider, SignalConsentOptions, SignalConsentCookiePayload, SignalConsent, SIGNAL_SCROLL_LOCK_EVENT, SIGNAL_CONSENT_VERSION, SIGNAL_CONSENT_OPEN_EVENT, SIGNAL_CONSENT_CHANGED_EVENT, ResolvedGtm, REGION_DENIED_TYPES, LemonSignalBridge, GtmResolveInput, GoogleTagSettings, GRANTED_ALL, DENIED_OPTIONAL, DEFAULT_STORAGE_KEY, DEFAULT_GTM_SCRIPT_URL, DEFAULT_COOKIE_NAME, CookieBannerProps, CookieBannerCopy, CookieBanner, ConsentValue, ConsentType, ConsentState, ConsentListener, CONSENT_DENIED_REGIONS, CONSENT_COOKIE_MAX_AGE_SECONDS };
